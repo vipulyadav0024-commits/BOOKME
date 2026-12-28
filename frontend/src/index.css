@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #f5f2ff;
+  --color-brand-100: #ebe5ff;
+  --color-brand-200: #d8cdff;
+  --color-brand-300: #bba7ff;
+  --color-brand-400: #9b7bff;
+  --color-brand-500: #8257fb;
+  --color-brand-600: #6c47ff;
+  --color-brand-700: #5a35e0;
+  --color-brand-800: #4a2bb8;
+  --color-brand-900: #2a1a6e;
+
+  --color-ink: #0c0b1d;
+  --color-canvas: #f6f5fb;
+
+  --shadow-card: 0 1px 2px rgb(16 12 48 / 0.04), 0 8px 24px -12px rgb(16 12 48 / 0.10);
+  --shadow-pop: 0 20px 50px -18px rgb(108 71 255 / 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s ease both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d9d4f2; border-radius: 99px; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(108 71 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(108 71 255 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #6c47ff 0%, #a855f7 55%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
